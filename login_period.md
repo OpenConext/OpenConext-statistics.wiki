@@ -12,23 +12,37 @@ The `login_period` endpoint returns the number of total logins from the specifie
 
 Example:
 ```
-curl -u dashboard:secret "http://localhost:8080/api/stats/login_time_frame?from=2017-01-01&to=2018-01-01&scale=month&idp_entity_id=https://identity-provider/0GFBFHU8FPFG4QW&group_by=sp_entity_id"
+curl --user dashboard:secret "http://localhost:8080/api/stats/login_period?period=2017&idp_entity_id=https://identity-provider/0GFBFHU8FPFG4QW"
 ```
-It will return per SP all the aggregated non-unique and unique logins per month for the IdP `https://identity-provider/0GFBFHU8FPFG4QW`. The number of results - given that every month at least one login has taken place for each SP - is the number of SP's * 12 months * 2. Shortened result:
+It will return the total of logins for the IdP `https://identity-provider/0GFBFHU8FPFG4QW` in the year 2017. 
 ```
 [
   {
-    "count_user_id": 250,
-    "idp_entity_id": "https://identity-provider/0GFBFHU8FPFG4QW",
+    "sum_count_user_id": 149309,
+    "time": "2017"
+  },
+  {
+    "sum_distinct_count_user_id": 151698,
+    "time": "2017"
+  }
+]
+```
+When you use the `group_by` parameter the results are grouped by either IdP, SP or both - the latter will produce very much JSON.
+```
+curl --user dashboard:secret "http://localhost:8080/api/stats/login_period?period=2017M1&idp_entity_id=https://identity-provider/0GFBFHU8FPFG4QW&group_by=sp_entity_id" | jq .
+```
+And the - shortened - results:
+```
+[
+  {
     "sp_entity_id": "https://service-provider/0MY3BH19W77JMK3",
+    "sum_count_user_id": 250,
     "time": "2017M1"
   },
-....
   {
-    "distinct_count_user_id": 269,
-    "idp_entity_id": "https://identity-provider/0GFBFHU8FPFG4QW",
     "sp_entity_id": "https://service-provider/ZOOL5OIJBRAN6QG",
-    "time": "2017M12"
+    "sum_distinct_count_user_id": 250,
+    "time": "2017M1"
   }
 ]
 ```
