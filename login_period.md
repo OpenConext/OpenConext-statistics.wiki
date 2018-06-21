@@ -46,3 +46,7 @@ And the - shortened - results:
   }
 ]
 ```
+The last example returns all the logins per SP and IdP for the year 2018 - thus effectively the entire 2018 login matrix:
+```
+curl --user dashboard:secret "http://localhost:8080/api/stats/login_period?period=2018&group_by=sp_entity_id,idp_entity_id"
+```
