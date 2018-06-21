@@ -1,11 +1,17 @@
 The `login_time_frame` endpoint returns all logins from the specified from-time and optional end-time. It supports the following query parameters:
 
 **from** : The `from` date either in UTC epoch-seconds or in the `YYYY-MM-dd` format.
+
 **to** : The optional `to` date either in UTC epoch-seconds or in the `YYYY-MM-dd` format.
+
 **scale** : The optional time scale of the logins, defaults to `day`. Valid values are `minute`, `hour`, `day`, `week`, `month`, `quarter` and `year` and the `scale` sums all logins within the same time scale together.
+
 **idp_entity_id** : The optional IdP entity-id to filter the results.
+
 **sp_entity_id** : The optional SP entity-id to filter the results.
-**include_unique** : The optional `true` / `false` indicator with the default of `true` which specifies if the count for unique logins is included in the result
+
+**include_unique** : The optional `true` / `false` indicator with the default of `true` which specifies if the count for unique logins is included in the result.
+
 **group_by** : The optional comma-separated tags which determines how the results are grouped together. Valid values are the tag names of the `idp_entity_id` and `sp_entity_id` information in the main logins measurement.
 
 Example:
