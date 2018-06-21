@@ -2,7 +2,7 @@
 
 See the [README](https://github.com/OpenConext/OpenConext-statistics/) how to run the stats server locally.
 
-The stats API is readonly and is a thin layer on top of influxDB. The main endpoints are:
+The stats API is a read-only API on top of influxDB. The main endpoints are:
 * Logins by time frame `GET /api/stats/login_time_frame`
 * Logins total by period `GET /api/stats/login_period`
 The `login_time_frame` endpoint returns all logins from the specified from-time and optional end-time. It supports the following query parameters:
