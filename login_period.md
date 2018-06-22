@@ -1,6 +1,6 @@
 The `login_period` endpoint returns the number of total logins from the specified period. It supports the following query parameters:
 
-**period** : The `period` in the `\d{4}[YQMWD]{0,1}\d{0,3}$` format which determines the period for which logins are aggregated. Examples: `2018`, `2018M1`, `2018Q3`, `2018W52`, `2018D158`
+**period** : The `period` in the `\d{4}[QMWD]{0,1}\d{0,3}$` format which determines the period for which logins are aggregated. Examples: `2018`, `2018M1`, `2018Q3`, `2018W52`, `2018D158`
 
 **idp_entity_id** : The optional IdP entity-id to filter the results.
 
@@ -27,7 +27,7 @@ It will return the total of logins for the IdP `https://identity-provider/0GFBFH
   }
 ]
 ```
-When you use the `group_by` parameter the results are grouped by either IdP, SP or both - the latter will produce very much JSON.
+When you use the `group_by` parameter the results are grouped by either IdP, SP or both - the latter will produce a lot of JSON.
 ```
 curl --user dashboard:secret "http://localhost:8080/api/stats/login_period?period=2017M1&idp_entity_id=https://identity-provider/0GFBFHU8FPFG4QW&group_by=sp_entity_id" | jq .
 ```
