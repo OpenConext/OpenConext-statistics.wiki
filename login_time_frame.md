@@ -1,4 +1,4 @@
-The `login_time_frame` endpoint returns all logins from the specified from-time and optional end-time. It supports the following query parameters:
+The `login_time_frame` endpoint returns all logins from the specified from-time and optional end-time summed by the specified `scale`. It supports the following query parameters:
 
 **from** : The `from` date either in UTC epoch-seconds or in the `YYYY-MM-dd` format.
 
