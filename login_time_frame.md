@@ -6,17 +6,19 @@ The `login_time_frame` endpoint returns all logins from the specified from-time 
 
 **scale** : The optional time scale of the logins, defaults to `day`. Valid values are `minute`, `hour`, `day`, `week`, `month`, `quarter` and `year` and the `scale` sums all logins within the same time scale together.
 
-**idp_entity_id** : The optional IdP entity-id to filter the results.
+**idp_id** : The optional IdP entity-id to filter the results.
 
-**sp_entity_id** : The optional SP entity-id to filter the results.
+**sp_id** : The optional SP entity-id to filter the results.
 
 **include_unique** : The optional `true` / `false` indicator with the default of `true` which specifies if the count for unique logins is included in the result.
 
-**group_by** : The optional comma-separated tags which determines how the results are grouped together. Valid values are the tag names of the `idp_entity_id` and `sp_entity_id` information in the main logins measurement.
+**group_by** : The optional comma-separated tags which determines how the results are grouped together. Valid values are the tag names of the `idp_id` and `sp_id` information in the main logins measurement.
+
+**epoch** : The optional epoch parameter that determines the time format in the response. By default the API returns timestamps in RFC3339 format with nanosecond precision. For milliseconds use `ms`.
 
 Example:
 ```
-curl -u dashboard:secret "http://localhost:8080/api/stats/login_time_frame?from=2017-01-01&to=2018-01-01&scale=month&idp_entity_id=https://identity-provider/0GFBFHU8FPFG4QW&group_by=sp_entity_id"
+curl -u dashboard:secret "http://localhost:8080/api/stats/login_time_frame?from=2017-01-01&to=2018-01-01&scale=month&idp_id=https://identity-provider/0GFBFHU8FPFG4QW&group_by=sp_id"
 ```
 It will return per SP all the aggregated non-unique and unique logins per month for the IdP `https://identity-provider/0GFBFHU8FPFG4QW`. The number of results - given that every month at least one login has taken place for each SP - is the number of SP's * 12 months * 2. Shortened result:
 ```
