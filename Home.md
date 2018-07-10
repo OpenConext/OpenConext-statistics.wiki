@@ -4,7 +4,7 @@ See the [README](https://github.com/OpenConext/OpenConext-statistics/) how to ru
 
 The stats API is a read-only API on top of influxDB. The main endpoints are:
 * [Logins by time](https://github.com/OpenConext/OpenConext-statistics/wiki/login_time_frame) frame `GET /api/stats/login_time_frame`
-* [Logins by period](https://github.com/OpenConext/OpenConext-statistics/wiki/login_period) `GET /api/stats/login_period`
+* [Logins aggregated](https://github.com/OpenConext/OpenConext-statistics/wiki/login_aggregated) `GET /api/stats/login_aggregated`
 
 Miscellaneous endpoints:
 * First login `GET /api/stats/first_login` : The first login in the base login measurement

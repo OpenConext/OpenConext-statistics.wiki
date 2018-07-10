@@ -16,6 +16,8 @@ The `login_time_frame` endpoint returns all logins from the specified from-time 
 
 **epoch** : The optional epoch parameter that determines the time format in the response. By default the API returns timestamps in RFC3339 format with nanosecond precision. For milliseconds use `ms`.
 
+**state** : The optional status of the Provider. By default all the statuses are returned. Valid values are the default `all`, ``prodaccepted` and `testaccepted`
+
 Example:
 ```
 curl -u dashboard:secret "http://localhost:8080/api/stats/login_time_frame?from=2017-01-01&to=2018-01-01&scale=month&idp_id=https://identity-provider/0GFBFHU8FPFG4QW&group_by=sp_id"
