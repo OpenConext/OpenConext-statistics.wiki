@@ -1,6 +1,6 @@
 The `login_time_frame` endpoint returns all logins from the specified from-time and optional end-time summed by the specified `scale`. It supports the following query parameters:
 
-**from** : The `from` date either in UTC epoch-seconds or in the `YYYY-MM-dd` format.
+**from** : The required `from` date either in UTC epoch-seconds or in the `YYYY-MM-dd` format.
 
 **to** : The optional `to` date either in UTC epoch-seconds or in the `YYYY-MM-dd` format.
 
@@ -18,7 +18,29 @@ The `login_time_frame` endpoint returns all logins from the specified from-time 
 
 **state** : The optional status of the Provider. By default all the statuses are returned. Valid values are the default `all`, `prodaccepted` and `testaccepted`
 
-Example:
+Minimal example with the defaults from the server:
+```
+curl -u dashboard:secret "http://localhost:8080/api/stats/public/login_time_frame?from=2017-01-01" | jq .
+```
+And the - shortened result -
+```
+[
+  {
+    "count_user_id": 1,
+    "distinct_count_user_id": 1,
+    "time": "2017-02-07T00:00:00Z"
+  },
+...
+  {
+    "count_user_id": 1,
+    "distinct_count_user_id": 1,
+    "time": "2018-05-24T00:00:00Z"
+  }
+]
+
+```
+
+Another example with overrides for the defaults:
 ```
 curl -u dashboard:secret "http://localhost:8080/api/stats/public/login_time_frame?from=2017-01-01&to=2018-01-01&scale=month&idp_id=https://idp/1&group_by=sp_id" | jq .
 ```
