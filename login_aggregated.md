@@ -12,7 +12,7 @@ The `login_aggregated` endpoint returns the number of total aggregated logins fr
 
 **epoch** : The optional epoch parameter that determines the time format in the response. By default the API returns timestamps in RFC3339 format with nanosecond precision. For milliseconds use `ms`.
 
-**state** : The optional status of the Provider. By default all the statuses are returned. Valid values are the default `all`, ``prodaccepted` and `testaccepted`
+**state** : The optional status of the Provider. By default all the statuses are returned. Valid values are the default `all`, `prodaccepted` and `testaccepted`
 
 Example:
 ```
